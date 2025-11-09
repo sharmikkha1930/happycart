@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HappyCart - Mini E-Commerce</title>
+  <style>
+    body { margin:0; font-family:Arial; background:#edc0e1; }
+    header { background:#e033f7; padding:12px 18px; color:#f5cae6; 
+             display:flex; justify-content:space-between; align-items:center; }
+    nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+    .container { width:90%; margin:auto; padding:20px; }
+    .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+    .card { background:white; padding:10px; border-radius:10px; 
+            box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    .card img { width:100%; height:150px; object-fit:cover; border-radius:10px; }
+    .btn { background:#f5bbf1; color:rgb(45, 44, 44); border:none; padding:6px 10px;
+           border-radius:5px; cursor:pointer; margin-top:5px; }
+    .btn.secondary { background:#ef9ace; }
+    .panel { background:rgb(238, 229, 236); padding:12px; border-radius:10px; 
+             margin-top:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  </style>
+</head>
+
+<body>
+<header>
+  <h2>HappyCart</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#wishlist">Wishlist</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2 id="home">Welcome to HappyCart</h2>
+  <p>Everything You Need, Just a HappyCart Away.</p>
+
+  <h3 id="products">Products</h3>
+  <div id="productList" class="products"></div>
+
+  <div id="wishlistPanel" class="panel">
+    <h3>Wishlist</h3>
+    <div id="wishlist">No items added.</div>
+  </div>
+
+  <div id="reviewPanel" class="panel">
+    <h3>Reviews</h3>
+    <div id="reviewList">No reviews yet.</div>
+  </div>
+
+</div>
+
+<script>
+// ✅ 10 PRODUCTS (Corrected)
+const products = [
+  {name:"Backpack", img:"https://accessorizelondon.in/cdn/shop/files/MA-10002223881_2_70aae6b8-4aae-49cf-9cf0-444e8adb76d5.jpg?crop=center&height=2000&v=1720521609&width=2000", price:699},
+  {name:"Bluetooth Headphones", img:"https://hammeronline.in/cdn/shop/files/Bash_2.0_Bluetooth_Headphones.webp?v=1726899059", price:1499},
+  {name:"Desk Lamp", img:"https://m.media-amazon.com/images/I/71D2YNJoNNL._AC_UF1000,1000_QL80_.jpg", price:499},
+  {name:"Water Bottle", img:"https://image.made-in-china.com/2f0j00BeWqTbQRbKkC/New-Product-Ideas-2024-Double-Layer-Vacuum-Bottle-Insulated-Sports-Water-Bottles-for-Hot-Cold-Beverages.jpg", price:299},
+  {name:"Sunglasses", img:"https://eyejack.in/cdn/shop/files/17001pcl746-1.jpg?v=1745665948", price:399},
+
+  // ✅ Added ones
+  {name:"Power Bank", img:"https://coolnutindia.com/wp-content/uploads/2024/04/Amazon_creative_1.jpg", price:999},
+  {name:"Smart Watch", img:"https://gourban.in/cdn/shop/files/Pulse.jpg?v=1749553994&width=2048", price:1999},
+  {name:"Coffee Mug", img:"https://femora.in/cdn/shop/files/FMBNNSHBLKMRL_1.jpg?v=1719041481", price:249},
+  {name:"Laptop Sleeve", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4zn1uYN6E4MyQrmnrV9t59RpAUTaYGsDu8Q&s", price:599},
+  {name:"Portable Speaker", img:"https://cdn.thewirecutter.com/wp-content/media/2024/11/portablebluetoothspeakers-2048px-9130.jpg?auto=webp&quality=75&width=1024", price:1299}
+];
+
+let wishlist = [];
+let reviews = [];
+
+// ✅ Load Product Cards
+function loadProducts(){
+  const list = document.getElementById("productList");
+  list.innerHTML = "";
+
+  products.forEach((p, index) => {
+    list.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <button class="btn" onclick="addWishlist(${index})">♡ Add to Wishlist</button>
+        <button class="btn secondary" onclick="writeReview('${p.name}')">Review</button>
+      </div>
+    `;
+  });
+}
+loadProducts();
+
+// ✅ Wishlist Function
+function addWishlist(index){
+  wishlist.push(products[index].name);
+  document.getElementById("wishlist").innerHTML = wishlist.join("<br>");
+}
+
+// ✅ Review Function
+function writeReview(productName){
+  let text = prompt("Write your review for " + productName + ":");
+  if(text && text.trim().length > 1){
+    reviews.push(productName + ": " + text);
+    document.getElementById("reviewList").innerHTML = reviews.join("<br><br>");
+  }
+}
+
+</script>
+
+</body>
+</html>
